@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kambwa Drift Show — 5 Anos | 2 Agosto 2026 | Luanda, Angola</title>
+<meta name="description" content="O maior evento canino de Angola. Drift. Freestyle. Exposição Canina. 2 de Agosto de 2026, Luanda.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;900&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&display=swap" rel="stylesheet">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <p class="loader-year">Angola · 2026</p>
+  <div class="loader-logo">KAMBWA <span>DRIFT</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/244925577636?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20Kambwa%20Drift%20Show%202026" target="_blank" rel="noopener" class="wa-float" aria-label="Falar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">KAMBWA <span>DRIFT</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Evento</a></li>
+    <li><a href="evento.html#programa">Programa</a></li>
+    <li><a href="#drift">Drift</a></li>
+    <li><a href="evento.html#galeria">Galeria</a></li>
+    <li><a href="#inscricao">Inscrição</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#bilhetes" class="nav-cta">Bilhetes</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Fechar">✕</button>
+  <a href="#about" class="mobile-link">Evento</a>
+  <a href="evento.html#programa" class="mobile-link">Programa</a>
+  <a href="#drift" class="mobile-link">Drift</a>
+  <a href="evento.html#galeria" class="mobile-link">Galeria</a>
+  <a href="#inscricao" class="mobile-link">Inscrição</a>
+  <a href="#bilhetes" class="mobile-link">Bilhetes</a>
+  <a href="#contacto" class="mobile-link">Contacto</a>
+</div>
+
+<!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Animated particles canvas -->
+  <canvas id="heroCanvas" style="position:absolute;inset:0;z-index:1;pointer-events:none;"></canvas>
+
+  <div style="position:relative;z-index:2;padding:0 1.5rem;">
+    <div class="hero-edition" id="heroEdition">— Edição 5 Anos — Luanda, Angola —</div>
+    <h1 class="hero-title" id="heroTitle">
+      KAMBWA<br>
+      <span class="accent">DRIFT</span>
+      <span class="line2">SHOW</span>
+    </h1>
+    <p class="hero-sub" id="heroSub">
+      Drift<span>•</span>Freestyle<span>•</span>Exposição Canina<span>•</span>Luanda
+    </p>
+    <div class="hero-ctas" id="heroCtas">
+      <a href="#bilhetes" class="btn-primary">🎟 Comprar Bilhete</a>
+      <a href="assets/img/cartaz-2026.jpg" target="_blank" class="btn-secondary">🖼 Ver Cartaz Oficial</a>
+    </div>
+  </div>
+
+  <div class="hero-date-badge" id="heroDate">
+    <span class="date-label">Data do Evento</span>
+    <span class="date-val">2 AGO 2026 · 10H</span>
+  </div>
+
+  <div class="hero-smoke"></div>
+  <div class="hero-scroll" id="heroScroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ COUNTDOWN ═══════════════════════════════════ -->
+<div id="countdown">
+  <div class="countdown-label">O Evento Começa Em</div>
+  <div class="countdown-wrap">
+    <div class="countdown-item"><div class="countdown-num" id="cdDays">00</div><div class="countdown-unit">Dias</div></div>
+    <div class="countdown-item"><div class="countdown-num" id="cdHours">00</div><div class="countdown-unit">Horas</div></div>
+    <div class="countdown-item"><div class="countdown-num" id="cdMins">00</div><div class="countdown-unit">Min</div></div>
+    <div class="countdown-item"><div class="countdown-num" id="cdSecs">00</div><div class="countdown-unit">Seg</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ ABOUT ═══════════════════════════════════ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="section-eyebrow reveal">Sobre o Evento</div>
+        <h2 class="section-heading reveal">O MAIOR<br><span class="ghost">EVENTO</span><br>CANINO</h2>
+        <p class="about-text reveal" style="margin-bottom:1.5rem;">
+          O <strong>Kambwa Drift Show</strong> nasceu de uma paixão dupla: cães de raça e automóveis em alta performance. Em 5 anos, tornámo-nos o evento mais aguardado de Luanda, combinando a elegância da exposição canina com a adrenalina pura do drift.
+        </p>
+        <p class="about-text reveal">
+          Uma experiência única em Angola, pensada para famílias, apaixonados por cães, enthusiastas automóveis e amantes de entretenimento ao vivo. <strong>2 de Agosto de 2026</strong>, a partir das <strong>10h00</strong>, será a nossa edição mais épica até hoje.
+        </p>
+        <div class="about-stats">
+          <div class="stat-card reveal"><div class="stat-num">5</div><div class="stat-label">Anos de Evento</div></div>
+          <div class="stat-card reveal"><div class="stat-num">2K+</div><div class="stat-label">Visitantes Esperados</div></div>
+          <div class="stat-card reveal"><div class="stat-num">30+</div><div class="stat-label">Raças Presentes</div></div>
+          <div class="stat-card reveal"><div class="stat-num">15+</div><div class="stat-label">Pilotos de Drift</div></div>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-img-frame">
+          <div class="corner-accent tl"></div>
+          <div class="corner-accent br"></div>
+          <div class="about-img-inner">
+            <span class="about-dog-icon">🐕</span>
+            <div style="font-family:var(--font-display);font-size:1.2rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;">KAMBWA SHOW</div>
+            <div style="font-family:var(--font-cond);font-size:0.75rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--orange);">Edição 5 Anos</div>
+            <div style="margin-top:2rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;opacity:0.4;">
+              <div style="text-align:center;font-size:1.8rem;">🏎</div>
+              <div style="text-align:center;font-size:1.8rem;">🐶</div>
+              <div style="text-align:center;font-size:1.8rem;">🏆</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ EXPERIENCE ═══════════════════════════════════ -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="experience-header">
+      <div class="section-eyebrow reveal" style="justify-content:center;">A Experiência</div>
+      <h2 class="section-heading reveal">UMA FUSÃO <span class="ghost">ÚNICA</span></h2>
+      <p class="reveal" style="color:var(--gray);max-width:600px;margin:0 auto;line-height:1.8;">Seis experiências numa só. Kambwa Drift Show é a combinação que Angola nunca viu.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card stagger-child">
+        <span class="pillar-icon">🏎</span>
+        <div class="pillar-num">01</div>
+        <div class="pillar-title">Drift Automóvel</div>
+        <div class="pillar-desc">Pilotos de alto nível em máquinas preparadas, derrapando em perfeita harmonia. Fumo de pneus, adrenalina pura e velocidade.</div>
+      </div>
+      <div class="pillar-card stagger-child">
+        <span class="pillar-icon">⚡</span>
+        <div class="pillar-num">02</div>
+        <div class="pillar-title">Freestyle Automóvel</div>
+        <div class="pillar-desc">Manobras radicais, 360s e stunts que desafiam a física. Um espectáculo para os olhos de toda a família.</div>
+      </div>
+      <div class="pillar-card stagger-child">
+        <span class="pillar-icon">🐕</span>
+        <div class="pillar-num">03</div>
+        <div class="pillar-title">Exposição Canina</div>
+        <div class="pillar-desc">As melhores raças de Angola num ring de competição profissional. Beleza, elegância e standard racial em exibição.</div>
+      </div>
+      <div class="pillar-card stagger-child">
+        <span class="pillar-icon">👑</span>
+        <div class="pillar-num">04</div>
+        <div class="pillar-title">Desfile de Raças</div>
+        <div class="pillar-desc">Cães de puro-sangue em passarela, apresentados pelos seus donos. Um espectáculo de elegância e orgulho canino.</div>
+      </div>
+      <div class="pillar-card stagger-child">
+        <span class="pillar-icon">👨‍👩‍👧</span>
+        <div class="pillar-num">05</div>
+        <div class="pillar-title">Entretenimento Familiar</div>
+        <div class="pillar-desc">Actividades para crianças, zonas de gastronomia, música ao vivo e muito mais. Um dia inesquecível para toda a família.</div>
+      </div>
+      <div class="pillar-card stagger-child">
+        <span class="pillar-icon">🎪</span>
+        <div class="pillar-num">06</div>
+        <div class="pillar-title">Experiências ao Vivo</div>
+        <div class="pillar-desc">Demonstrações, concursos e actividades interactivas que colocam o público no centro da acção.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ DRIFT ═══════════════════════════════════ -->
+<section id="drift">
+  <div class="section-inner">
+    <div class="drift-layout">
+      <div>
+        <div class="section-eyebrow reveal">Performance</div>
+        <h2 class="section-heading reveal">DRIFT <span class="ghost">&</span><br>FREESTYLE</h2>
+        <p class="reveal" style="color:var(--gray);line-height:1.8;margin-bottom:2rem;">
+          O coração adrenalínico do Kambwa Drift Show. Pilotos de toda Angola em máquinas de alta performance, criando espectáculo com fumo, derrapagem e manobras impossíveis.
+        </p>
+        <ul class="drift-features">
+          <li class="drift-feature reveal">
+            <div class="drift-feature-icon">🏎</div>
+            <div>
+              <div class="drift-feature-title">Drift Battle</div>
+              <div class="drift-feature-desc">Confronto directo entre pilotos, avaliados por ângulo, velocidade e proximidade ao limite.</div>
+            </div>
+          </li>
+          <li class="drift-feature reveal">
+            <div class="drift-feature-icon">⚡</div>
+            <div>
+              <div class="drift-feature-title">Freestyle Show</div>
+              <div class="drift-feature-desc">Manobras de exibição sem limites: 360s, donuts, tandem e stunts radicais.</div>
+            </div>
+          </li>
+          <li class="drift-feature reveal">
+            <div class="drift-feature-icon">🏆</div>
+            <div>
+              <div class="drift-feature-title">Pódio Oficial</div>
+              <div class="drift-feature-desc">Cerimónia de premiação com troféus para os melhores pilotos da edição.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="drift-visual reveal">
+        <div class="corner-accent tl"></div>
+        <div class="corner-accent br"></div>
+        <!-- SVG Car -->
+        <svg class="drift-car-svg" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Car body -->
+          <ellipse cx="200" cy="160" rx="160" ry="18" fill="rgba(255,85,0,0.08)"/>
+          <!-- Chassis -->
+          <rect x="60" y="110" width="280" height="50" rx="8" fill="#2a2a2a" stroke="rgba(255,85,0,0.4)" stroke-width="1"/>
+          <!-- Cabin -->
+          <path d="M120 110 L150 55 L250 55 L280 110 Z" fill="#222" stroke="rgba(255,85,0,0.4)" stroke-width="1"/>
+          <!-- Windows -->
+          <path d="M135 105 L160 65 L240 65 L265 105 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+          <!-- Wheels -->
+          <circle cx="120" cy="155" r="28" fill="#111" stroke="var(--orange)" stroke-width="2"/>
+          <circle cx="120" cy="155" r="18" fill="#1a1a1a"/>
+          <circle cx="120" cy="155" r="8" fill="rgba(255,85,0,0.3)"/>
+          <circle cx="280" cy="155" r="28" fill="#111" stroke="var(--orange)" stroke-width="2"/>
+          <circle cx="280" cy="155" r="18" fill="#1a1a1a"/>
+          <circle cx="280" cy="155" r="8" fill="rgba(255,85,0,0.3)"/>
+          <!-- Exhaust flames -->
+          <path d="M340 130 Q360 120 350 140 Q370 130 355 150 Q375 140 360 155 L340 145 Z" fill="rgba(255,85,0,0.7)"/>
+          <!-- Headlights -->
+          <rect x="62" y="120" width="20" height="8" rx="2" fill="rgba(255,200,0,0.8)"/>
+          <!-- Racing stripe -->
+          <line x1="60" y1="135" x2="340" y2="135" stroke="rgba(255,85,0,0.3)" stroke-width="1" stroke-dasharray="8,4"/>
+          <!-- Number -->
+          <text x="195" y="142" fill="rgba(255,255,255,0.3)" font-family="'Bebas Neue',sans-serif" font-size="20" text-anchor="middle">KAMBWA</text>
+        </svg>
+        <!-- Spark particles -->
+        <div class="drift-sparks" id="sparks"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ BILHETES ═══════════════════════════════════ -->
+<section id="bilhetes" style="background:var(--black);border-top:1px solid rgba(255,255,255,0.05);">
+  <div class="section-inner">
+    <div class="tickets-header">
+      <div class="section-eyebrow reveal" style="justify-content:center;">Acesso ao Evento</div>
+      <h2 class="section-heading reveal">ESCOLHA O <span class="ghost">SEU BILHETE</span></h2>
+      <p class="reveal" style="color:var(--gray);max-width:600px;margin:0 auto;line-height:1.8;">2 de Agosto de 2026 · Luanda, Angola. Garante já o teu lugar nesta experiência única.</p>
+    </div>
+    <div class="tickets-grid">
+      <div class="ticket-card featured stagger-child">
+        <div class="ticket-badge">Entrada Geral</div>
+        <div class="ticket-type">Acesso</div>
+        <div class="ticket-name">NORMAL</div>
+        <div class="ticket-price"><span class="currency">Kz</span>7.000</div>
+        <div class="ticket-divider"></div>
+        <ul class="ticket-features">
+          <li>Acesso completo ao recinto</li>
+          <li>Exposição canina</li>
+          <li>Show de Drift e Freestyle</li>
+          <li>Zona de entretenimento</li>
+          <li>Grátis p/ crianças até 10 anos*</li>
+        </ul>
+        <a href="https://wa.me/244925577636?text=Quero%20comprar%20Bilhete%20Normal%20para%20o%20Kambwa%20Drift%20Show%202026" target="_blank" class="ticket-btn">Comprar</a>
+      </div>
+      <div class="ticket-card stagger-child">
+        <div class="ticket-type">Exposição Canina</div>
+        <div class="ticket-name">CONFORMAÇÃO</div>
+        <div class="ticket-price"><span class="currency">Kz</span>25.000</div>
+        <div class="ticket-divider"></div>
+        <ul class="ticket-features">
+          <li>Inscrição do cão em Conformação</li>
+          <li>Avaliação por juízes credenciados</li>
+          <li>Elegível a Melhor da Raça / Best in Show</li>
+          <li>Credencial de expositor</li>
+        </ul>
+        <a href="#inscricao" class="ticket-btn outline">Inscrever Cão</a>
+      </div>
+      <div class="ticket-card stagger-child">
+        <div class="ticket-type">Por Equipa</div>
+        <div class="ticket-name">SPORT DOG</div>
+        <div class="ticket-price"><span class="currency">Kz</span>50.000</div>
+        <div class="ticket-divider"></div>
+        <ul class="ticket-features">
+          <li>Escalada Vertical, Tração e Salto Livre</li>
+          <li>Inscrição válida para toda a equipa</li>
+          <li>Acesso à zona técnica</li>
+          <li>Credencial de equipa e adestrador</li>
+        </ul>
+        <a href="#inscricao" class="ticket-btn outline">Inscrever Equipa</a>
+      </div>
+      <div class="ticket-card stagger-child">
+        <div class="ticket-type">Expositor ou Canil</div>
+        <div class="ticket-name">TENDAS</div>
+        <div class="ticket-price"><span class="currency">Kz</span>65.000</div>
+        <div class="ticket-divider"></div>
+        <ul class="ticket-features">
+          <li>Espaço de tenda reservado</li>
+          <li>Divulgação da marca/canil</li>
+          <li>Networking com participantes</li>
+          <li>Presença na galeria oficial</li>
+        </ul>
+        <a href="https://wa.me/244925577636?text=Quero%20reservar%20uma%20Tenda%20(Expositor%2FCanil)%20no%20Kambwa%20Drift%20Show%202026" target="_blank" class="ticket-btn outline">Reservar Tenda</a>
+      </div>
+    </div>
+    <p class="reveal" style="text-align:center;color:var(--gray);font-size:0.8rem;margin-top:1.5rem;">*Entrada gratuita para crianças até 10 anos, acompanhadas de um adulto.</p>
+  </div>
+</section>
+<!-- ═══════════════════════════════════ INSCRIÇÃO ═══════════════════════════════════ -->
+<section id="inscricao">
+  <div class="section-inner">
+    <div class="dogs-header">
+      <div class="section-eyebrow reveal" style="justify-content:center;">Formulário Oficial</div>
+      <h2 class="section-heading reveal">INSCREVE O <span class="ghost">TEU CÃO</span></h2>
+      <p class="reveal" style="color:var(--gray);max-width:640px;margin:0 auto;line-height:1.8;">Preenche a ficha de inscrição para participar em Conformação, Sport Dog, ou ambas as modalidades do KambwaShow 2026.</p>
+    </div>
+
+    <div class="insc-layout">
+      <!-- VISUAL / PRICING SIDEBAR -->
+      <div class="insc-visual reveal">
+        <img src="https://pixabay.com/get/gd86bb5ef5f1b2285a9e7810035b0292369aa499491a997daed39586d12b68fb629cf1d942de4d6c9ce07666e3c7269b1_1920.jpg" alt="Cão em exposição de conformação" loading="lazy">
+        <img src="https://pixabay.com/get/g86f06241843b0b6532a23bcecf1351204426574e403d981941380d6e7559d2b589c3cb2a0e8e7866c14664755ec74e6d_1920.jpg" alt="Cão em prova de salto Sport Dog" loading="lazy">
+        <div class="insc-visual-quote">
+          <p>"Cada inscrição é validada manualmente pela equipa KambwaShow antes da confirmação final."</p>
+        </div>
+        <div class="insc-price-grid">
+          <div class="insc-price-card"><span class="ipc-label">Normal</span><br><span class="ipc-value">7.000<small style="font-size:0.9rem;">Kz</small></span></div>
+          <div class="insc-price-card"><span class="ipc-label">Conformação</span><br><span class="ipc-value">25.000<small style="font-size:0.9rem;">Kz</small></span></div>
+          <div class="insc-price-card"><span class="ipc-label">Sport Dog /equipa</span><br><span class="ipc-value">50.000<small style="font-size:0.9rem;">Kz</small></span></div>
+          <div class="insc-price-card"><span class="ipc-label">Tenda</span><br><span class="ipc-value">65.000<small style="font-size:0.9rem;">Kz</small></span></div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="insc-form-wrap reveal">
+        <form id="inscForm" novalidate>
+
+          <fieldset class="insc-fieldset">
+            <legend class="insc-legend">1. Dados do Tutor</legend>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Nome completo *</label><input type="text" name="tutorNome" class="form-input" required></div>
+              <div class="form-group"><label class="form-label">BI ou Passaporte *</label><input type="text" name="tutorDoc" class="form-input" required></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Nacionalidade *</label><input type="text" name="tutorNacionalidade" class="form-input" required></div>
+              <div class="form-group"><label class="form-label">Telefone *</label><input type="tel" name="tutorTelefone" class="form-input" placeholder="+244 ..." required></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">WhatsApp *</label><input type="tel" name="tutorWhatsapp" class="form-input" placeholder="+244 ..." required></div>
+              <div class="form-group"><label class="form-label">E-mail *</label><input type="email" name="tutorEmail" class="form-input" required></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Morada *</label><input type="text" name="tutorMorada" class="form-input" required></div>
+              <div class="form-group"><label class="form-label">Clube / Canil</label><input type="text" name="tutorClube" class="form-input" placeholder="Opcional"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="insc-fieldset">
+            <legend class="insc-legend">2. Dados do Cão</legend>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Nome do cão *</label><input type="text" name="caoNome" class="form-input" required></div>
+              <div class="form-group"><label class="form-label">Nome de registo</label><input type="text" name="caoRegisto" class="form-input" placeholder="Opcional"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Raça *</label><input type="text" name="caoRaca" class="form-input" required></div>
+              <div class="form-group"><label class="form-label">Sexo *</label>
+                <select name="caoSexo" class="form-select" required>
+                  <option value="">Seleccionar...</option>
+                  <option>Macho</option>
+                  <option>Fêmea</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Data de nascimento *</label><input type="date" name="caoNascimento" class="form-input" required></div>
+              <div class="form-group"><label class="form-label">Cor *</label><input type="text" name="caoCor" class="form-input" required></div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group"><label class="form-label">Peso (kg) *</label><input type="number" step="0.1" min="0" name="caoPeso" class="form-input" required></div>
+              <div class="form-group"><label class="form-label">Altura (cm) *</label><input type="number" step="0.1" min="0" name="caoAltura" class="form-input" required></div>
+              <div class="form-group"><label class="form-label">Microchip</label><input type="text" name="caoMicrochip" class="form-input" placeholder="Nº opcional"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Pedigree *</label>
+                <select name="caoPedigree" id="pedigreeSelect" class="form-select" required>
+                  <option value="">Seleccionar...</option>
+                  <option value="Sim">Sim</option>
+                  <option value="Não">Não</option>
+                </select>
+              </div>
+              <div class="form-group" id="pedigreeNumWrap" style="display:none;"><label class="form-label">Nº do Pedigree</label><input type="text" name="caoPedigreeNum" class="form-input"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Foto do cão *</label>
+              <div class="file-field" id="ff-fotoCao">
+                <div class="file-field-label"><span><span class="ff-icon">📷</span>Escolher ficheiro (JPG/PNG)</span><span class="ff-status"></span></div>
+                <input type="file" name="caoFoto" accept="image/*" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="insc-fieldset">
+            <legend class="insc-legend">3. Modalidade</legend>
+            <div class="modality-choice">
+              <label class="modality-option"><input type="radio" name="modalidade" value="Conformação" required><span class="mo-icon">🏆</span><span class="mo-label">Conformação</span></label>
+              <label class="modality-option"><input type="radio" name="modalidade" value="Sport Dog"><span class="mo-icon">⚡</span><span class="mo-label">Sport Dog</span></label>
+              <label class="modality-option"><input type="radio" name="modalidade" value="Ambas"><span class="mo-icon">🐾</span><span class="mo-label">Ambas</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="insc-fieldset" id="fieldsetConformacao" style="display:none;">
+            <legend class="insc-legend">4. Categoria — Conformação</legend>
+            <div class="form-group">
+              <label class="form-label">Categoria *</label>
+              <select name="categoriaConformacao" class="form-select">
+                <option value="">Seleccionar...</option>
+                <option>Júnior Macho</option>
+                <option>Júnior Fêmea</option>
+                <option>Adulto Macho</option>
+                <option>Adulto Fêmea</option>
+                <option>Melhor da Raça</option>
+                <option>Best in Show</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset class="insc-fieldset" id="fieldsetSportDog" style="display:none;">
+            <legend class="insc-legend">5. Provas — Sport Dog</legend>
+            <div class="form-group">
+              <label class="form-label">Provas (seleccione uma ou mais)</label>
+              <div class="check-grid">
+                <label class="check-option"><input type="checkbox" name="provaEscalada" value="Escalada Vertical"> Escalada Vertical</label>
+                <label class="check-option"><input type="checkbox" name="provaTracao" value="Tração"> Tração</label>
+                <label class="check-option"><input type="checkbox" name="provaSalto" value="Salto Livre"> Salto Livre</label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Nome da equipa</label><input type="text" name="sportEquipa" class="form-input"></div>
+              <div class="form-group"><label class="form-label">Nome do adestrador</label><input type="text" name="sportAdestrador" class="form-input"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="insc-fieldset">
+            <legend class="insc-legend">6. Documentos</legend>
+            <div class="form-group">
+              <label class="form-label">Cartão de vacinação *</label>
+              <div class="file-field" id="ff-vacinacao">
+                <div class="file-field-label"><span><span class="ff-icon">📎</span>Escolher ficheiro</span><span class="ff-status"></span></div>
+                <input type="file" name="docVacinacao" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">BI/Passaporte *</label>
+              <div class="file-field" id="ff-bi">
+                <div class="file-field-label"><span><span class="ff-icon">📎</span>Escolher ficheiro</span><span class="ff-status"></span></div>
+                <input type="file" name="docBI" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Comprovativo de pagamento *</label>
+              <div class="file-field" id="ff-pagamento">
+                <div class="file-field-label"><span><span class="ff-icon">📎</span>Escolher ficheiro</span><span class="ff-status"></span></div>
+                <input type="file" name="docPagamento" required>
+              </div>
+            </div>
+            <div class="form-group" id="docPedigreeWrap" style="display:none;">
+              <label class="form-label">Pedigree</label>
+              <div class="file-field" id="ff-pedigreeDoc">
+                <div class="file-field-label"><span><span class="ff-icon">📎</span>Escolher ficheiro</span><span class="ff-status"></span></div>
+                <input type="file" name="docPedigree">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="insc-fieldset">
+            <legend class="insc-legend">7. Termo de Responsabilidade</legend>
+            <div class="terms-box">
+              <input type="checkbox" id="termoCheck" name="termo" required>
+              <label for="termoCheck">Declaro que as informações são verdadeiras, que o cão está em boas condições de saúde, autorizo o uso de imagem e aceito o Regulamento Oficial do KambwaShow.</label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-primary" style="width:100%;display:block;text-align:center;border:none;cursor:pointer;font-size:1rem;">📋 Enviar Inscrição</button>
+        </form>
+
+        <div class="insc-success" id="inscSuccess">
+          <div class="is-check">✅</div>
+          <h3>Inscrição Recebida com Sucesso</h3>
+          <p>A equipa KambwaShow irá validar os dados e enviar a confirmação pelo WhatsApp ou e-mail.</p>
+          <div class="is-number">Nº de Inscrição: <span id="inscNumber"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════════════════════════════ SAIBA MAIS (LINK PARA 2ª PÁGINA) ═══════════════════════════════════ -->
+<section id="saiba-mais" style="background:var(--charcoal);border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-eyebrow reveal" style="justify-content:center;">Continua a explorar</div>
+    <h2 class="section-heading reveal">PROGRAMA, GALERIA <span class="ghost">& PATROCINADORES</span></h2>
+    <p class="reveal" style="color:var(--gray);max-width:600px;margin:0 auto 2rem;line-height:1.8;">Consulta as informações do dia do evento, revive as edições anteriores em fotos e conhece as perguntas frequentes numa página dedicada.</p>
+    <a href="evento.html" class="btn-primary reveal">📋 Ver Programa, Galeria & Mais</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ CONTACTO ═══════════════════════════════════ -->
+<section id="contacto">
+  <div class="section-inner">
+    <div class="contact-layout">
+      <div>
+        <div class="section-eyebrow reveal">Fala Connosco</div>
+        <h2 class="section-heading reveal">CONTACTOS</h2>
+        <p class="reveal" style="color:var(--gray);line-height:1.8;margin-bottom:1rem;">Tens dúvidas, queres patrocinar ou inscrever-te? A equipa Kambwa responde rapidamente.</p>
+        <ul class="contact-info-list">
+          <li class="contact-info-item reveal">
+            <div class="contact-icon">📞</div>
+            <div>
+              <span class="contact-label">Telefone / WhatsApp</span>
+              <a href="tel:+244925577636" class="contact-value">+244 925 577 636</a>
+            </div>
+          </li>
+          <li class="contact-info-item reveal">
+            <div class="contact-icon">📱</div>
+            <div>
+              <span class="contact-label">Telefone Alternativo</span>
+              <a href="tel:+244923158516" class="contact-value">+244 923 158 516</a>
+            </div>
+          </li>
+          <li class="contact-info-item reveal">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <span class="contact-label">Email</span>
+              <a href="mailto:mbwa.ent@outlook.pt" class="contact-value">mbwa.ent@outlook.pt</a>
+            </div>
+          </li>
+          <li class="contact-info-item reveal">
+            <div class="contact-icon">📸</div>
+            <div>
+              <span class="contact-label">Instagram</span>
+              <a href="https://instagram.com/mbwa_ent" target="_blank" class="contact-value">@mbwa_ent</a>
+            </div>
+          </li>
+          <li class="contact-info-item reveal">
+            <div class="contact-icon">📍</div>
+            <div>
+              <span class="contact-label">Organização</span>
+              <span class="contact-value">Shopping Popular, Camama, Luanda</span>
+            </div>
+          </li>
+        </ul>
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;" class="reveal">
+          <a href="https://wa.me/244925577636" target="_blank" class="btn-primary">💬 WhatsApp</a>
+          <a href="https://instagram.com/mbwa_ent" target="_blank" class="btn-secondary">📸 Instagram</a>
+        </div>
+      </div>
+      <div>
+        <div class="section-eyebrow reveal">Formulário</div>
+        <h3 class="reveal" style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:2rem;letter-spacing:0.05em;">ENVIAR MENSAGEM</h3>
+        <form class="contact-form" onsubmit="handleForm(event)">
+          <div class="form-row reveal">
+            <div class="form-group">
+              <label class="form-label">Nome</label>
+              <input type="text" class="form-input" placeholder="O seu nome" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Telefone</label>
+              <input type="tel" class="form-input" placeholder="+244 ...">
+            </div>
+          </div>
+          <div class="form-group reveal">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="email@exemplo.com" required>
+          </div>
+          <div class="form-group reveal">
+            <label class="form-label">Assunto</label>
+            <select class="form-select">
+              <option value="">Seleccionar...</option>
+              <option>Compra de Bilhetes</option>
+              <option>Inscrição de Cão</option>
+              <option>Ser Expositor</option>
+              <option>Patrocínio</option>
+              <option>Imprensa / Media</option>
+              <option>Outra questão</option>
+            </select>
+          </div>
+          <div class="form-group reveal">
+            <label class="form-label">Mensagem</label>
+            <textarea class="form-textarea" placeholder="Escreve a tua mensagem..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary reveal" style="width:100%;display:block;text-align:center;border:none;cursor:pointer;font-size:1rem;">📩 Enviar Mensagem</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <span class="footer-logo">KAMBWA <span>DRIFT</span></span>
+        <p class="footer-desc">O maior evento canino de Angola. Cinco anos de paixão, adrenalina e entretenimento para toda a família. 2 de Agosto de 2026, Luanda.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/mbwa_ent" target="_blank" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="https://wa.me/244925577636" target="_blank" class="social-btn" aria-label="WhatsApp">💬</a>
+          <a href="mailto:mbwa.ent@outlook.pt" class="social-btn" aria-label="Email">✉️</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Navegação</div>
+        <ul class="footer-links">
+          <li><a href="#about">Sobre o Evento</a></li>
+          <li><a href="evento.html#programa">Programa</a></li>
+          <li><a href="#drift">Drift & Freestyle</a></li>
+          <li><a href="evento.html#galeria">Galeria</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Bilhetes</div>
+        <ul class="footer-links">
+          <li><a href="#bilhetes">Entrada Geral</a></li>
+          <li><a href="#bilhetes">VIP</a></li>
+          <li><a href="#bilhetes">Família</a></li>
+          <li><a href="#bilhetes">Expositor</a></li>
+          <li><a href="evento.html#patrocinadores">Patrocínios</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contacto</div>
+        <ul class="footer-links">
+          <li><a href="tel:+244925577636">+244 925 577 636</a></li>
+          <li><a href="tel:+244923158516">+244 923 158 516</a></li>
+          <li><a href="mailto:mbwa.ent@outlook.pt">mbwa.ent@outlook.pt</a></li>
+          <li><a href="https://instagram.com/mbwa_ent" target="_blank">@mbwa_ent</a></li>
+          <li><a href="evento.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Kambwa Show · Todos os direitos reservados · Luanda, Angola</span>
+      <span style="display:flex;align-items:center;gap:1.2rem;">
+        <button type="button" class="org-toggle-link" id="orgToggleBtn">Área da Organização</button>
+        <a href="https://instagram.com/websitesrapidos.ao" target="_blank" rel="noopener" class="footer-credit">Made by WRAO</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════ PAINEL DA ORGANIZAÇÃO ═══════════════════════════════════ -->
+<section id="orgPanel">
+  <div class="org-inner">
+    <div class="section-eyebrow" style="justify-content:flex-start;">Uso Interno</div>
+    <h2 class="section-heading" style="font-size:clamp(1.8rem,4vw,2.6rem);">PAINEL DA <span class="ghost">ORGANIZAÇÃO</span></h2>
+    <p style="color:var(--gray);font-size:0.85rem;line-height:1.7;max-width:700px;">Lista de inscrições recebidas neste navegador. Actualiza o estado, a confirmação de pagamento e as observações — as alterações ficam guardadas automaticamente.</p>
+    <div class="org-table-wrap">
+      <table class="org-table" id="orgTable">
+        <thead>
+          <tr>
+            <th>Nº Inscrição</th><th>Tutor</th><th>Cão</th><th>Modalidade</th><th>Contacto</th><th>Estado</th><th>Pagamento</th><th>Observações</th>
+          </tr>
+        </thead>
+        <tbody id="orgTableBody"></tbody>
+      </table>
+      <div class="org-empty" id="orgEmpty">Ainda não há inscrições registadas neste navegador.</div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
